@@ -40,7 +40,8 @@ const KLINIK = {
     "https://www.google.com/maps?cid=9903470921610910247",
     "https://yandex.com.tr/maps/org/132514158850/",
     "https://www.facebook.com/profile.php?id=61595408226920",
-    "https://www.instagram.com/kolektifclinic.kavaklidere/"
+    "https://www.instagram.com/kolektifclinic.kavaklidere/",
+    "https://www.openstreetmap.org/node/14454019501"
   ],
   hekimler: ["Dt. Deniz Baran Bek", "Dt. Esra Yavuz"],
   // 0 = Pazar. [açılış, kapanış] saat olarak; null = kapalı

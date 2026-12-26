@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/app/icons/apple-180.png">
 <link rel="preload" href="/assets/fonts/Gabarito.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=8de69f9c">
+<link rel="stylesheet" href="/assets/css/site.css?v=b62c1395">
 <link rel="canonical" href="https://kolektifdentalclinics.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:title" content="Çankaya Diş Kliniği · Kavaklıdere, Ankara | Kolektif">
@@ -44,7 +44,7 @@
  "url": "https://kolektifdentalclinics.com/",
  "logo": "https://kolektifdentalclinics.com/assets/img/kolektif-antrasit.svg",
  "image": [
-  "https://kolektifdentalclinics.com/assets/foto/hekimler-koridor.jpg",
+  "https://kolektifdentalclinics.com/assets/foto/hekimler-turuncu.jpg",
   "https://kolektifdentalclinics.com/assets/foto/cephe-gunduz.jpg",
   "https://kolektifdentalclinics.com/assets/foto/bekleme-kosesi.jpg"
  ],
@@ -496,7 +496,7 @@
 
 <section class="giris tam krem">
   <div class="giris-foto sonra">
-    <img src="/assets/foto/hekimler-koridor.jpg" srcset="/assets/foto/hekimler-koridor-k.jpg 720w, /assets/foto/hekimler-koridor.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Dt. Esra Yavuz ve Dt. Deniz Baran Bek, beyaz önlükleriyle Kolektif Kavaklıdere'nin aydınlık koridorunda" width="1600" height="2218" fetchpriority="high">
+    <img src="/assets/foto/hekimler-turuncu.jpg" srcset="/assets/foto/hekimler-turuncu-k.jpg 800w, /assets/foto/hekimler-turuncu.jpg 1700w" sizes="(max-width: 900px) 100vw, 54vw" alt="Dt. Deniz Baran Bek ve Dt. Esra Yavuz, Kolektif Kavaklıdere'nin koridorunda gülümserken" width="1700" height="2228" fetchpriority="high">
   </div>
   <div class="kap">
     <div class="giris-metin">
@@ -510,7 +510,7 @@
       <p class="ic-ses-buyuk sonra" style="--i:2">Özenle planlanan, ustalıkla yapılan, gülümseyerek ayrıldığınız bir diş kliniği.</p>
       <div class="eylem sonra" style="--i:3">
         <a class="dugme miknatis" data-tel href="tel:+905542536906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Randevu için arayın</a>
-        <a class="dugme bos miknatis" data-wa href="https://wa.me/905542536906?text=Merhaba%2C%20Kolektif%20Kavakl%C4%B1dere%27den%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a class="dugme bos ok miknatis" href="#randevu">Randevumu hazırla</a>
       </div>
     </div>
   </div>
@@ -553,21 +553,49 @@
         <h3>Ağzınızı ekranda birlikte görürüz.</h3>
         <p>Dişlerinizi ağız içi tarayıcıyla üç boyutlu kaydeder, ne gördüğümüzü anlaşılır bir dille anlatırız.</p>
       </article>
-      <article class="g5" data-r style="--i:0">
-        <figure><img src="/assets/foto/steril-paket.jpg" srcset="/assets/foto/steril-paket-k.jpg 600w, /assets/foto/steril-paket.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" alt="Çekmecede sıralı, mühürlü steril alet paketleri" width="1200" height="1800" loading="lazy"></figure>
-        <h3>Her alet, mühürlü paketinde.</h3>
-        <p>Yıkanır, tek tek paketlenir, otoklavda sterilize edilir. Paket sizin için açılır.</p>
-      </article>
-      <article class="g7" data-r style="--i:1">
-        <figure><img src="/assets/foto/kahve-tarama.jpg" srcset="/assets/foto/kahve-tarama-k.jpg 900w, /assets/foto/kahve-tarama.jpg 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="Üç boyutlu diş taramasının açık olduğu ekranın önünde bir fincan Türk kahvesi" width="1800" height="1290" loading="lazy"></figure>
-        <h3>Misafirimizsiniz.</h3>
-        <p>Bekleme bir Türk kahvesi kadar; gün ışığı alan, sakin bir salonda.</p>
-      </article>
     </div>
   </div>
 </section>
 
-<section id="rahat" class="turuncu-bolum">
+<section id="sabah" class="krem sabah">
+  <div class="kap">
+    <div class="bas">
+      <div>
+        <span class="ust-yazi" data-r>Kolektif'te sabah</span>
+        <h2 data-r>Siz gelmeden önce.</h2>
+      </div>
+      <button type="button" class="dugme bos" data-durdur hidden>Görüntüleri durdur</button>
+    </div>
+    <ul class="sabah-dizi">
+      <li data-r><video muted loop playsinline preload="none" poster="/assets/video/sabah-kapi.jpg" src="/assets/video/sabah-kapi.mp4" width="540" height="810" aria-label="Masada diş modeli ve kolektif kupası"></video><span class="ic-ses">Önce</span><h3>Masalar hazırlanır.</h3><p>Işıklar yanar, gün dokuzda başlar.</p></li>
+      <li data-r><video muted loop playsinline preload="none" poster="/assets/video/sabah-steril.jpg" src="/assets/video/sabah-steril.mp4" width="540" height="810" aria-label="Steril paketler otoklavdan çıkarılırken"></video><span class="ic-ses">Sonra</span><h3>Aletler sterilizatörden çıkar.</h3><p>Her biri yıkanmış, tek tek paketlenmiş.</p></li>
+      <li data-r><video muted loop playsinline preload="none" poster="/assets/video/sabah-cekmece.jpg" src="/assets/video/sabah-cekmece.mp4" width="540" height="810" aria-label="Mühürlü alet paketleri çekmeceye yerleştirilirken"></video><span class="ic-ses">Ardından</span><h3>Paketler yerini alır.</h3><p>Sizin paketiniz, sizin için açılır.</p></li>
+      <li data-r><video muted loop playsinline preload="none" poster="/assets/video/sabah-kahve.jpg" src="/assets/video/sabah-kahve.mp4" width="540" height="810" aria-label="Fincana Türk kahvesi dökülürken"></video><span class="ic-ses">Ve siz</span><h3>Kahveniz hazır.</h3><p>Hoş geldiniz, buyurun oturun.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="randevu" class="turuncu-bolum randevu">
+  <div class="kap">
+    <div class="randevu-bas">
+      <span class="ust-yazi" data-r>Randevu</span>
+      <h2 data-r>Üç dokunuşta randevu mesajınız hazır.</h2>
+      <p class="giris-metni" data-r>Seçin, mesajı biz yazalım. Siz WhatsApp'tan gönderin; saatinizi birlikte netleştirelim.</p>
+    </div>
+    <form class="randevu-form" data-randevu onsubmit="return false">
+      <fieldset><legend>Hangi konuda görüşelim?</legend><div class="secim"><label><input type="radio" name="konu" value="kontrol ve diş taşı temizliği" checked><span>Kontrol ve temizlik</span></label><label><input type="radio" name="konu" value="gülüşümü yenilemek"><span>Gülüşümü yenilemek</span></label><label><input type="radio" name="konu" value="dolgu ya da kanal tedavisi"><span>Dolgu ya da kanal</span></label><label><input type="radio" name="konu" value="eksik diş ve implant"><span>Eksik diş, implant</span></label><label><input type="radio" name="konu" value="şeffaf plak ya da diş teli"><span>Şeffaf plak, diş teli</span></label><label><input type="radio" name="konu" value="çocuğumun muayenesi"><span>Çocuğum için</span></label><label><input type="radio" name="konu" value="genel muayene"><span>Emin değilim, bakalım</span></label></div></fieldset>
+      <fieldset data-gunler><legend>Hangi gün uygun?</legend><div class="secim"><label><input type="radio" name="gun" value="bu hafta" checked><span>Bu hafta</span></label><label><input type="radio" name="gun" value="önümüzdeki hafta"><span>Önümüzdeki hafta</span></label></div></fieldset>
+      <fieldset><legend>Günün hangi saati?</legend><div class="secim"><label><input type="radio" name="vakit" value="sabah (09.00 – 12.00)"><span>Sabah <small>09 – 12</small></span></label><label><input type="radio" name="vakit" value="öğle arası (12.00 – 14.00)"><span>Öğle <small>12 – 14</small></span></label><label><input type="radio" name="vakit" value="öğleden sonra (14.00 – 18.00)"><span>Öğleden sonra <small>14 – 18</small></span></label><label><input type="radio" name="vakit" value="akşam (18.00 – 22.00)" checked><span>Akşam <small>18 – 22</small></span></label></div></fieldset>
+      <div class="randevu-son">
+        <p class="balon" aria-live="polite" data-mesaj>Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.</p>
+        <div class="eylem"><a class="dugme" data-gonder href="https://wa.me/905542536906" target="_blank" rel="noopener">WhatsApp'ta aç</a><a class="dugme bos" data-tel href="tel:+905542536906">Aramayı tercih ederim</a></div>
+        <p class="kucuk">Seçimleriniz bu sayfada kaydedilmez. Randevunuz, biz size yazınca kesinleşir.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="rahat" class="beyaz">
   <div class="kap rahat">
     <figure data-r="perde"><img src="/assets/foto/kapida-selam.jpg" srcset="/assets/foto/kapida-selam-k.jpg 720w, /assets/foto/kapida-selam.jpg 1333w" sizes="(max-width: 760px) 100vw, 50vw" alt="Dt. Deniz Baran Bek ve Dt. Esra Yavuz, Kolektif Kavaklıdere'nin kapısında el sallarken" width="1333" height="1777" loading="lazy"></figure>
     <div>
@@ -727,6 +755,25 @@
   </div>
 </section>
 
+<section id="rehber" class="beyaz">
+  <div class="kap">
+    <div class="bas">
+      <div>
+        <span class="ust-yazi" data-r>Kavaklıdere rehberi</span>
+        <h2 data-r>Gelmişken biraz Ankara.</h2>
+        <p class="giris-metni" data-r>Randevunuzdan önce, sonra ya da yakınınızı beklerken. Hepsi kapımızın çevresinde.</p>
+      </div>
+      <a class="dugme bos ok" href="/blog/kavaklidere-gezi-rehberi/" data-r>Rehberin tamamı</a>
+    </div>
+    <div class="rehber">
+      <a class="rehber-kart buyuk" href="/blog/kugulu-park/" data-r><figure><img src="/assets/foto/blog-kugulu-park.jpg" alt="" width="900" height="675" loading="lazy"></figure><div><span class="etiket">Yürüyerek</span><h3>Kuğulu Park</h3><p>Kuğular, çınar gölgesi ve bir bank. Kliniğe 200 metre.</p></div></a>
+      <a class="rehber-kart" href="/blog/beklerken-dinlenecek-muzikler/" data-r><figure><img src="/assets/foto/blog-beklerken-muzik-k.jpg" alt="" width="900" height="675" loading="lazy"></figure><div><span class="etiket">Kulaklığınızla</span><h3>Beklerken dinlenecek müzikler</h3><p>Yakınınız içerideyken size eşlik etsin.</p></div></a>
+      <a class="rehber-kart" href="/blog/tunali-hilmi-pasajlar/" data-r><figure><img src="/assets/foto/blog-tunali-pasajlar-k.jpg" alt="" width="900" height="675" loading="lazy"></figure><div><span class="etiket">Bir sokak ötede</span><h3>Tunalı ve pasajları</h3><p>Sahaflar, plaklar ve eski bir sinema.</p></div></a>
+      <a class="rehber-kart" href="/blog/segmenler-botanik-atakule/" data-r><figure><img src="/assets/foto/blog-segmenler-atakule-k.jpg" alt="" width="900" height="675" loading="lazy"></figure><div><span class="etiket">Vaktiniz varsa</span><h3>Seğmenler, Botanik, Atakule</h3><p>Üç park, bir kule, uzun bir yürüyüş.</p></div></a>
+    </div>
+  </div>
+</section>
+
 <section id="ulasim" class="tas">
   <div class="kap">
     <span class="ust-yazi" data-r>Ulaşım ve iletişim</span>
@@ -807,8 +854,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/klinik.js?v=6546bd68" defer></script>
-<script src="/assets/js/site.js?v=246fd789" defer></script>
+<script src="/assets/js/klinik.js?v=d66ef17b" defer></script>
+<script src="/assets/js/site.js?v=b14f0b59" defer></script>
 <!-- /ortak:alt -->
 </body>
 </html>

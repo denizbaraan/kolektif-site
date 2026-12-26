@@ -37,7 +37,8 @@
     /* 2 — açık/kapalı */
     const d = klinikDurumu();
     $$("[data-durum]").forEach(el => {
-      el.querySelector("span").textContent = d.metin + (el.dataset.durum ? " · " + el.dataset.durum : "");
+      const saat = new Date().getHours(), selam = saat < 5 ? "İyi geceler" : saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
+      el.querySelector("span").textContent = (el.closest(".giris.tam") ? selam + " · " : "") + d.metin + (el.dataset.durum ? " · " + el.dataset.durum : "");
       el.classList.toggle("acik", d.acik);
     });
   }
@@ -162,7 +163,8 @@
       if (asagi && y > 400) bar.classList.add("sakla");
       else if (yukari || y < 400) bar.classList.remove("sakla");
     }
-    if (cubuk) cubuk.classList.toggle("gor", y > innerHeight * .7 && (innerHeight + y) < document.body.scrollHeight - 320);
+    const rf = $("[data-randevu]")?.getBoundingClientRect(), formda = rf && rf.top < innerHeight * .75 && rf.bottom > innerHeight * .4;
+    if (cubuk) cubuk.classList.toggle("gor", !formda && y > innerHeight * .7 && (innerHeight + y) < document.body.scrollHeight - 320);
     if (ilerleme) {
       const r = $(".metin").getBoundingClientRect();
       ilerleme.style.transform = `scaleX(${sinir(-r.top / (r.height - innerHeight * .6))})`;
@@ -217,4 +219,45 @@
     f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
     k.replaceChildren(f); k.classList.add("yuklu");
   }));
+
+  /* 8 — sabah görüntüleri: yalnız ekrandayken oynar; hareket istemeyende kapak karesi kalır */
+  const klipler = $$(".sabah-dizi video"), durdur = $("[data-durdur]");
+  if (klipler.length && !sakin && "IntersectionObserver" in window) {
+    let dur = false; const gorunen = new Set();
+    const oyna = v => { v.muted = true; v.play().catch(() => {}); };
+    const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { gorunen.add(v); if (!dur) oyna(v); } else { gorunen.delete(v); v.pause(); }
+    }), { threshold: .25 });
+    klipler.forEach(v => vio.observe(v));
+    durdur.hidden = false;
+    durdur.addEventListener("click", () => {
+      dur = !dur; durdur.textContent = dur ? "Görüntüleri oynat" : "Görüntüleri durdur";
+      gorunen.forEach(v => dur ? v.pause() : oyna(v));
+    });
+  }
+
+  /* 9 — randevu hazırlayıcı: seçimlerden WhatsApp mesajı kurar; hiçbir şey saklanmaz ve gönderilmez */
+  const form = $("[data-randevu]");
+  if (form && typeof KLINIK !== "undefined") {
+    const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const simdi = new Date(), gunler = [];
+    for (let i = 0; gunler.length < 6 && i < 14; i++) {
+      const g = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i), s = KLINIK.saatler[g.getDay()];
+      if (!s || (g.getMonth() === 0 && g.getDate() === 1) || (i === 0 && simdi.getHours() >= s[1] - 2)) continue;
+      const tarih = `${g.getDate()} ${AY[g.getMonth()]}`, ad = i === 0 ? "Bugün" : i === 1 ? "Yarın" : GUNLER[g.getDay()];
+      gunler.push(`<label><input type="radio" name="gun" value="${tarih} ${GUNLER[g.getDay()]}" data-bugun="${i === 0 ? 1 : ""}"${gunler.length ? "" : " checked"}><span>${ad} <small>${tarih}</small></span></label>`);
+    }
+    $("[data-gunler] .secim", form).innerHTML = gunler.join("");
+    const bitis = [12, 14, 18, 22], vakitler = $$("[name=vakit]", form);
+    const yenile = () => {
+      const bugun = $("[name=gun]:checked", form)?.dataset.bugun;
+      vakitler.forEach((v, i) => { v.disabled = !!bugun && simdi.getHours() >= bitis[i] - 1; });
+      if ($("[name=vakit]:checked", form)?.disabled) vakitler.find(v => !v.disabled).checked = true;
+      const al = ad => $(`[name=${ad}]:checked`, form).value;
+      const m = `Merhaba, ${al("konu")} için randevu almak istiyorum. Benim için uygun zaman: ${al("gun")}, ${al("vakit")}.`;
+      $("[data-mesaj]", form).textContent = m;
+      $("[data-gonder]", form).href = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(m)}`;
+    };
+    form.addEventListener("change", yenile); yenile();
+  }
 })();

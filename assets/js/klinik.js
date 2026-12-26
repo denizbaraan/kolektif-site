@@ -62,7 +62,7 @@ function klinikDurumu(simdi = new Date()) {
   const g = simdi.getDay(), s = simdi.getHours() + simdi.getMinutes() / 60;
   const bugun = KLINIK.saatler[g];
   if (bugun && s >= bugun[0] && s < bugun[1]) {
-    return { acik: true, metin: `Şu an açık · ${String(bugun[1]).padStart(2, "0")}.00'a kadar` };
+    return { acik: true, metin: `Şu an açık · ${String(bugun[1]).padStart(2, "0")}.00'ye kadar` };
   }
   for (let i = 0; i < 7; i++) {
     const gun = (g + i) % 7, aralik = KLINIK.saatler[gun];

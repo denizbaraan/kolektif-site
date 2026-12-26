@@ -787,3 +787,47 @@ footer a:hover { color: var(--krem); }
 .hekim-giris h1 + .ic-ses-buyuk, .klinik-giris h1 + .ic-ses-buyuk, .ulasim-giris h1 + .ic-ses-buyuk { margin-top: 18px; }
 .durak-foto img[src*="cephe-gunduz"] { object-position: 80% center; }
 .durak-foto img[src*="kahve-tarama"] { object-position: 66% center; }
+
+/* ——— v11 (26.12.2026): sabah görüntüleri, randevu hazırlayıcı, Kavaklıdere rehberi ——— */
+@media (min-width: 901px) { .giris.tam .giris-foto { left: 46%; } .giris.tam .giris-metin { width: 41%; } }
+.giris.tam .giris-foto img { object-position: center 22%; }
+.sabah { padding-top: 0; }
+.sabah-dizi { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.sabah-dizi video { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--yaricap); background: var(--tas); }
+.sabah-dizi .ic-ses { display: block; margin-top: 18px; font-size: 22px; line-height: 1; color: var(--kil); }
+.sabah-dizi h3 { margin-top: 6px; font-size: clamp(20px, 1.7vw, 24px); } .sabah-dizi p { margin-top: 6px; color: var(--kil); font-size: 16px; }
+@media (min-width: 1001px) { .sabah-dizi li:nth-child(even) { margin-top: 44px; } }
+.randevu .kap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+.randevu h2 { font-size: clamp(34px, 4.2vw, 56px); }
+.randevu-form { background: var(--kagit); border-radius: 18px; padding: clamp(22px, 3vw, 40px); }
+.randevu fieldset { border: 0; } .randevu fieldset + fieldset { margin-top: 28px; }
+.randevu legend { font-weight: 700; font-size: 19px; letter-spacing: -.01em; margin-bottom: 12px; }
+.secim { display: flex; flex-wrap: wrap; gap: 8px; }
+.secim label { position: relative; cursor: pointer; }
+.secim input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.secim span { display: block; padding: 11px 17px; border-radius: 999px; border: 1.5px solid rgba(38, 40, 42, .2); font-size: 16px; font-weight: 500; line-height: 1.25; transition: background .25s, color .25s, border-color .25s; }
+.secim small { opacity: .65; font-size: 14px; margin-left: 3px; }
+.secim label:hover span { border-color: var(--antrasit); }
+.secim input:checked + span { background: var(--antrasit); border-color: var(--antrasit); color: var(--krem); }
+.secim input:focus-visible + span { outline: 2px solid var(--turuncu); outline-offset: 3px; }
+.secim input:disabled + span { opacity: .35; } .secim label:has(input:disabled) { pointer-events: none; }
+.randevu-son { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--cizgi); }
+.balon { background: var(--tas); border-radius: 18px 18px 18px 5px; padding: 16px 20px; font-size: 18px; line-height: 1.45; }
+.randevu-son .eylem { margin-top: 18px; } .randevu-son .kucuk { margin-top: 16px; font-size: 14px; color: var(--kil); }
+.rehber { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px 32px; margin-top: 48px; }
+.rehber-kart { text-decoration: none; display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: center; }
+.rehber-kart figure { height: 100%; min-height: 150px; border-radius: var(--yaricap); overflow: hidden; position: relative; }
+.rehber-kart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--yumusak); } .rehber-kart:hover img { scale: 1.05; }
+.rehber-kart h3 { margin-top: 8px; font-size: clamp(20px, 1.8vw, 25px); } .rehber-kart p { margin-top: 6px; color: var(--kil); font-size: 16px; }
+.rehber-kart.buyuk { grid-row: span 3; display: flex; flex-direction: column; align-items: stretch; } .rehber-kart.buyuk figure { flex: 1; min-height: 380px; height: auto; } .rehber-kart.buyuk h3 { font-size: clamp(28px, 2.8vw, 38px); }
+@media (max-width: 1000px) {
+  .randevu .kap { grid-template-columns: 1fr; }
+  .sabah-dizi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--kenar) * -1); padding-inline: var(--kenar); scroll-padding-inline: var(--kenar); }
+  .sabah-dizi::-webkit-scrollbar { display: none; } .sabah-dizi li { scroll-snap-align: start; }
+}
+@media (max-width: 760px) {
+  .rehber { grid-template-columns: 1fr; } .rehber-kart { grid-template-columns: 116px 1fr; gap: 16px; } .rehber-kart figure { min-height: 116px; } .rehber-kart.buyuk figure { min-height: 64vw; }
+  .secim span { padding: 11px 15px; }
+}
+
+button.dugme { font-family: inherit; }

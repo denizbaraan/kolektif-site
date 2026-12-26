@@ -52,7 +52,7 @@ const KLINIK = {
   gunMetni: "Pazartesi – Cumartesi",
   editor: "Dt. Deniz Baran Bek",
   slogan: "Sağlıkla • Güvenle • Birlikte",
-  guncelleme: "04.12.2026",
+  guncelleme: "26.12.2026",
 };
 
 const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];

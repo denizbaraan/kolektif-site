@@ -121,6 +121,15 @@
   /* 5e — kaydırmaya bağlı her şey tek karede */
   const yol = $(".yol");
   const paralaks = $$("[data-paralaks]");
+  const aydin = sakin ? [] : $$("[data-aydinlan]").map(el => {   // büyük cümle: kaydırdıkça kelime kelime aydınlanır
+    [...el.childNodes].forEach(function bol(n) {
+      if (n.nodeType === 1) return [...n.childNodes].forEach(bol);
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(k => { if (!k.trim()) return f.append(k); const s = document.createElement("span"); s.className = "w"; s.textContent = k; f.append(s); });
+      n.replaceWith(f);
+    });
+    return { el, w: $$(".w", el) };
+  });
   const basliklar = $$(".metin h2[id]"), toc = $$(".icindekiler a");
   let son = scrollY, kare = false;
 
@@ -134,6 +143,10 @@
       const r = e.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > h) return;
       e.style.transform = `translate3d(0,${((r.top + r.height / 2 - h / 2) / h) * parseFloat(e.dataset.paralaks) * -100}px,0)`;
+    });
+    aydin.forEach(({ el, w }) => {
+      const r = el.getBoundingClientRect(), p = (h * .92 - r.top) / (r.height * .6 + h * .3);
+      w.forEach((s, k) => s.classList.toggle("yan", k / w.length < p));
     });
     if (toc.length) {
       let a = 0; basliklar.forEach((b, k) => { if (b.getBoundingClientRect().top < 160) a = k; });

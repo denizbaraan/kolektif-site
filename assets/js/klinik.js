@@ -57,16 +57,19 @@ const KLINIK = {
 
 const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 
+/** Haftalık düzenin dışında kapalı olunan günler (ay-gün). */
+const kapaliGun = t => t.getMonth() === 0 && t.getDate() === 1;
+
 /** Şu an açık mı; değilse bir sonraki açılış ne zaman. Ankara saati cihaz saatinden okunur. */
 function klinikDurumu(simdi = new Date()) {
   const g = simdi.getDay(), s = simdi.getHours() + simdi.getMinutes() / 60;
-  const bugun = KLINIK.saatler[g];
+  const bugun = kapaliGun(simdi) ? null : KLINIK.saatler[g];
   if (bugun && s >= bugun[0] && s < bugun[1]) {
     return { acik: true, metin: `Şu an açık · ${String(bugun[1]).padStart(2, "0")}.00'ye kadar` };
   }
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 9; i++) {
     const gun = (g + i) % 7, aralik = KLINIK.saatler[gun];
-    if (!aralik) continue;
+    if (!aralik || kapaliGun(new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i))) continue;
     if (i === 0 && s >= aralik[0]) continue;
     const saat = String(aralik[0]).padStart(2, "0") + ".00";
     const ne = i === 0 ? "bugün" : i === 1 ? "yarın" : GUNLER[gun];

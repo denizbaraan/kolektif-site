@@ -1,5 +1,5 @@
 /* Çevrimdışı kabuk. Dosya değiştiğinde SURUM artırılır, eski önbellek silinir. */
-const SURUM = "kolektif-v3";
+const SURUM = "kolektif-v4";
 const KABUK = [
   "./", "index.html", "app.css", "app.js", "talimatlar.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/apple-180.png",

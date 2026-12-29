@@ -41,7 +41,7 @@ const TALIMATLAR = [
     zaman: [
       { dk: 0, baslik: "Uyuşukluk geçene kadar yemeyin", metin: "Dudağınızı ya da yanağınızı ısırabilirsiniz. Geçici dolgu varsa en az 1 saat yemeyin." },
       { dk: 150, baslik: "Yiyebilirsiniz", metin: "Tedavi edilen tarafla sert ve yapışkan yiyecekleri çiğnemeyin." },
-      { dk: 1440, baslik: "Biz sizi arıyoruz", metin: "Kanal tedavisinden sonra 24–48 saat içinde klinik sizi arar (Standart 1.5.12)." },
+      { dk: 1440, baslik: "Size mesaj atıyoruz", metin: "İşlemden sonra nasıl olduğunuzu sorarız. Aklınıza takılanı aynı mesajdan yazabilirsiniz." },
     ],
     yapin: ["Ağrı kesiciyi hekiminizin önerdiği gibi kullanın.", "Dişlerinizi her zamanki gibi fırçalayın.", "Kalıcı dolgu ya da kaplama randevusunu geciktirmeyin; tedavili diş kırılmaya daha yatkındır."],
     yapmayin: ["Kalıcı dolgu yapılana kadar o tarafla sert şey ısırmayın (kuruyemiş, buz, kemik).", "Sakız çiğnemeyin."],

@@ -55,7 +55,14 @@ const KLINIK = {
   guncelleme: "29.12.2026",
 };
 
-const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+/** /en/ sayfaları: aynı bilgi, İngilizce yazım (seo/ingilizce.py ALAN ile aynı). */
+const INGILIZCE = typeof document !== "undefined" && document.documentElement.lang === "en";
+if (INGILIZCE) Object.assign(KLINIK, {
+  saatMetni: "Monday – Saturday · 09:00 – 22:00", saatAralik: "09:00 – 22:00", gunMetni: "Monday – Saturday",
+});
+
+const GUNLER = INGILIZCE ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+  : ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 
 /** Haftalık düzenin dışında kapalı olunan günler (ay-gün). */
 const kapaliGun = t => t.getMonth() === 0 && t.getDate() === 1;
@@ -65,15 +72,16 @@ function klinikDurumu(simdi = new Date()) {
   const g = simdi.getDay(), s = simdi.getHours() + simdi.getMinutes() / 60;
   const bugun = kapaliGun(simdi) ? null : KLINIK.saatler[g];
   if (bugun && s >= bugun[0] && s < bugun[1]) {
-    return { acik: true, metin: `Şu an açık · ${String(bugun[1]).padStart(2, "0")}.00'ye kadar` };
+    return { acik: true, metin: INGILIZCE ? `Open now · until ${bugun[1]}:00` : `Şu an açık · ${String(bugun[1]).padStart(2, "0")}.00'ye kadar` };
   }
   for (let i = 0; i < 9; i++) {
     const gun = (g + i) % 7, aralik = KLINIK.saatler[gun];
     if (!aralik || kapaliGun(new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i))) continue;
     if (i === 0 && s >= aralik[0]) continue;
     const saat = String(aralik[0]).padStart(2, "0") + ".00";
+    if (INGILIZCE) return { acik: false, metin: `Closed now · opens ${i === 0 ? "today" : i === 1 ? "tomorrow" : GUNLER[gun]} at ${saat.replace(".", ":")}` };
     const ne = i === 0 ? "bugün" : i === 1 ? "yarın" : GUNLER[gun];
     return { acik: false, metin: `Şu an kapalı · ${ne} ${saat}'da açılır` };
   }
-  return { acik: false, metin: "Şu an kapalı" };
+  return { acik: false, metin: INGILIZCE ? "Closed now" : "Şu an kapalı" };
 }

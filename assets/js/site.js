@@ -8,6 +8,7 @@
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const masaustu = matchMedia("(min-width: 1001px)");
+  const EN = typeof INGILIZCE !== "undefined" && INGILIZCE, t = (tr, en) => EN ? en : tr;   // /en/ sayfaları
   const sinir = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
   /* 1 — iletişim alanları (uret.py bunları statik de yazar; burada güncel değer basılır) */
@@ -16,8 +17,8 @@
     yaz("[data-tel]", a => a.href = KLINIK.telLink);
     yaz("[data-tel-metin]", a => a.textContent = KLINIK.tel);
     // WhatsApp: data-wa="hazır mesaj" (boşsa randevu mesajı); data-wa-paylas → konumu kişi seçerek gönder
-    const waMesaj = "Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.";
-    const konumMesaji = `${KLINIK.kisaAd} · ${KLINIK.adres} · Mısır Büyükelçiliği'nin tam karşısı.\nYol tarifi: ${KLINIK.yolTarifi}\nUlaşım ve otopark: ${KLINIK.site}/ulasim/`;
+    const waMesaj = t("Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.", "Hello, I would like to book an appointment at Kolektif Kavaklıdere.");
+    const konumMesaji = EN ? `${KLINIK.kisaAd} · ${KLINIK.adres} · Directly opposite the Egyptian Embassy.\nDirections: ${KLINIK.yolTarifi}\nGetting here and parking: ${KLINIK.site}/en/getting-here/` : `${KLINIK.kisaAd} · ${KLINIK.adres} · Mısır Büyükelçiliği'nin tam karşısı.\nYol tarifi: ${KLINIK.yolTarifi}\nUlaşım ve otopark: ${KLINIK.site}/ulasim/`;
     yaz("[data-wa]", a => { a.href = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(a.dataset.wa || waMesaj)}`; if (!("randevuAc" in a.dataset)) { a.target = "_blank"; a.rel = "noopener"; } });
     yaz("[data-wa-paylas]", a => { a.href = "https://wa.me/?text=" + encodeURIComponent(konumMesaji); a.target = "_blank"; a.rel = "noopener"; });
     yaz("[data-ig]", a => { a.href = "https://instagram.com/" + KLINIK.instagram; a.textContent = "@" + KLINIK.instagram; });
@@ -37,7 +38,7 @@
     /* 2 — açık/kapalı */
     const d = klinikDurumu();
     $$("[data-durum]").forEach(el => {
-      const saat = new Date().getHours(), selam = saat < 5 ? "İyi geceler" : saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
+      const saat = new Date().getHours(), selam = saat < 5 ? t("İyi geceler", "Hello") : saat < 12 ? t("Günaydın", "Good morning") : saat < 18 ? t("İyi günler", "Good afternoon") : t("İyi akşamlar", "Good evening");
       el.querySelector("span").textContent = (el.closest(".giris.tam") ? selam + " · " : "") + d.metin + (el.dataset.durum ? " · " + el.dataset.durum : "");
       el.classList.toggle("acik", d.acik);
     });
@@ -200,21 +201,21 @@
   /* 6b — konumu paylaş: telefonda paylaşım menüsü açılır; olmazsa adres + bağlantı panoya kopyalanır */
   $$("[data-paylas]").forEach(b => b.addEventListener("click", async () => {
     const K = typeof KLINIK !== "undefined" ? KLINIK : null;
-    const url = (K ? K.site : location.origin) + "/ulasim/";
-    const metin = K ? `${K.kisaAd} · ${K.adres} · Mısır Büyükelçiliği'nin karşısı. Yol tarifi: ${K.yolTarifi}` : document.title;
+    const url = (K ? K.site : location.origin) + t("/ulasim/", "/en/getting-here/");
+    const metin = K ? `${K.kisaAd} · ${K.adres} · ${t("Mısır Büyükelçiliği'nin karşısı. Yol tarifi", "Opposite the Egyptian Embassy. Directions")}: ${K.yolTarifi}` : document.title;
     const ilk = b.textContent;
     try {
       if (navigator.share) { await navigator.share({ title: K ? K.kisaAd : document.title, text: metin, url }); return; }
       await navigator.clipboard.writeText(metin + "\n" + url);
-      b.textContent = "Kopyalandı";
-    } catch (_) { if (!navigator.share) b.textContent = "Kopyalanamadı"; }
+      b.textContent = t("Kopyalandı", "Copied");
+    } catch (_) { if (!navigator.share) b.textContent = t("Kopyalanamadı", "Could not copy"); }
     setTimeout(() => b.textContent = ilk, 2200);
   }));
 
   /* 7 — canlı harita yalnız istenince yüklenir (site çerez kullanmaz; Google'ınki tıklamadan sonra devreye girer) */
   $$("[data-canli-harita]").forEach(k => $("button", k).addEventListener("click", () => {
     const f = document.createElement("iframe");
-    f.src = k.dataset.canliHarita; f.title = "Kolektif Kavaklıdere — Google Haritalar"; f.loading = "lazy";
+    f.src = k.dataset.canliHarita; f.title = t("Kolektif Kavaklıdere — Google Haritalar", "Kolektif Kavaklıdere on Google Maps"); f.loading = "lazy";
     f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
     k.replaceChildren(f); k.classList.add("yuklu");
   }));
@@ -230,7 +231,7 @@
     klipler.forEach(v => vio.observe(v));
     durdur.hidden = false;
     durdur.addEventListener("click", () => {
-      dur = !dur; durdur.textContent = dur ? "Görüntüleri oynat" : "Görüntüleri durdur";
+      dur = !dur; durdur.textContent = dur ? t("Görüntüleri oynat", "Play videos") : t("Görüntüleri durdur", "Pause videos");
       gorunen.forEach(v => dur ? v.pause() : oyna(v));
     });
   }
@@ -240,9 +241,13 @@
      Hiçbir şey saklanmaz, adres çubuğuna yazılmaz, sunucuya gönderilmez. JS yoksa düğmeler düz WhatsApp bağlantısı olarak çalışır. */
   const acanlar = $$("[data-randevu-ac]");
   if (typeof KLINIK !== "undefined" && "HTMLDialogElement" in window) {
-    const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    const KONU = ["Kontrol ve diş temizliği", "Acil muayene", "Dolgu ya da kanal tedavisi", "İmplant, eksik diş", "Şeffaf plak ya da diş teli", "Gülüş tasarımı", "Çocuğum için", "Emin değilim, muayene"];
-    const VAKIT = [["Sabah", "09.00 – 12.00", 12], ["Öğle", "12.00 – 14.00", 14], ["Öğleden sonra", "14.00 – 18.00", 18], ["Akşam", "18.00 – 22.00", 22]];
+    const AY = t(["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+      ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
+    const KONU = t(["Kontrol ve diş temizliği", "Acil muayene", "Dolgu ya da kanal tedavisi", "İmplant, eksik diş", "Şeffaf plak ya da diş teli", "Gülüş tasarımı", "Çocuğum için", "Emin değilim, muayene"],
+      ["Check-up and cleaning", "Urgent visit", "Filling or root canal", "Implant, missing tooth", "Clear aligners or braces", "Smile design", "For my child", "Not sure, examination"]);
+    const ACIL = KONU[1];
+    const VAKIT = t([["Sabah", "09.00 – 12.00", 12], ["Öğle", "12.00 – 14.00", 14], ["Öğleden sonra", "14.00 – 18.00", 18], ["Akşam", "18.00 – 22.00", 22]],
+      [["Morning", "09:00 – 12:00", 12], ["Midday", "12:00 – 14:00", 14], ["Afternoon", "14:00 – 18:00", 18], ["Evening", "18:00 – 22:00", 22]]);
     const sec = (ad, deger, yazi, ek = "") => `<label><input type="radio" name="${ad}" value="${deger}"${ek}><span>${yazi}</span></label>`;
     let pencere;
 
@@ -250,27 +255,27 @@
       pencere = document.createElement("dialog");
       pencere.className = "pencere"; pencere.setAttribute("aria-labelledby", "rv-baslik");
       pencere.innerHTML = `<form class="randevu-form" novalidate>
-        <header><h2 id="rv-baslik">Randevu al</h2><button type="button" class="kapat" aria-label="Pencereyi kapat">×</button></header>
+        <header><h2 id="rv-baslik">${t("Randevu al", "Book an appointment")}</h2><button type="button" class="kapat" aria-label="${t("Pencereyi kapat", "Close")}">×</button></header>
         <div class="pencere-ic">
-          <fieldset><legend>Hangi konuda görüşelim?</legend><div class="secim">${KONU.map(k => sec("konu", k, k)).join("")}</div><p class="acil-not" hidden>Bugün gelmek isterseniz aramanız daha hızlı olur: <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p></fieldset>
-          <fieldset><legend>Hangi gün uygun?</legend><div class="secim" data-gunler></div></fieldset>
-          <fieldset><legend>Hangi saatler?</legend><div class="secim">${VAKIT.map(([a, b]) => sec("vakit", `${a} (${b})`, `${a} <small>${b.replace(/\.00/g, "")}</small>`)).join("")}${sec("vakit", "Fark etmez", "Fark etmez")}</div></fieldset>
-          <div class="alan"><label for="rv-ad">Adınız soyadınız</label><input id="rv-ad" name="ad" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="rv-uyari"></div>
-          <fieldset><legend>Kolektif'e daha önce geldiniz mi?</legend><div class="secim">${sec("gelis", "İlk gelişim", "İlk gelişim")}${sec("gelis", "Daha önce geldim", "Daha önce geldim")}</div></fieldset>
-          <div class="alan"><label for="rv-not">Eklemek istedikleriniz</label><textarea id="rv-not" name="not" rows="2" maxlength="300" aria-describedby="rv-not-ip"></textarea><small id="rv-not-ip">İsteğe bağlı. Sağlık bilgisi yazmanız gerekmez, onu klinikte konuşuruz.</small></div>
+          <fieldset><legend>${t("Hangi konuda görüşelim?", "What would you like to see us about?")}</legend><div class="secim">${KONU.map(k => sec("konu", k, k)).join("")}</div><p class="acil-not" hidden>${t("Bugün gelmek isterseniz aramanız daha hızlı olur:", "If you would like to come today, calling is faster:")} <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p></fieldset>
+          <fieldset><legend>${t("Hangi gün uygun?", "Which day suits you?")}</legend><div class="secim" data-gunler></div></fieldset>
+          <fieldset><legend>${t("Hangi saatler?", "What time of day?")}</legend><div class="secim">${VAKIT.map(([a, b]) => sec("vakit", `${a} (${b})`, `${a} <small>${b.replace(/[.:]00/g, "")}</small>`)).join("")}${sec("vakit", t("Fark etmez", "Any time"), t("Fark etmez", "Any time"))}</div></fieldset>
+          <div class="alan"><label for="rv-ad">${t("Adınız soyadınız", "Your full name")}</label><input id="rv-ad" name="ad" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="rv-uyari"></div>
+          <fieldset><legend>${t("Kolektif'e daha önce geldiniz mi?", "Have you been to Kolektif before?")}</legend><div class="secim">${[t("İlk gelişim", "First visit"), t("Daha önce geldim", "I have been before")].map(x => sec("gelis", x, x)).join("")}</div></fieldset>
+          <div class="alan"><label for="rv-not">${t("Eklemek istedikleriniz", "Anything to add?")}</label><textarea id="rv-not" name="not" rows="2" maxlength="300" aria-describedby="rv-not-ip"></textarea><small id="rv-not-ip">${t("İsteğe bağlı. Sağlık bilgisi yazmanız gerekmez, onu klinikte konuşuruz.", "Optional. There is no need to share health details here; we will talk about them at the clinic.")}</small></div>
         </div>
         <div class="pencere-alt">
           <p id="rv-uyari" class="rv-uyari" role="alert"></p>
-          <p class="son-adim">Son adım: WhatsApp açılınca <b>gönder</b> tuşuna basın.</p>
-          <div class="eylem"><button class="dugme" type="submit">WhatsApp'ta aç</button><a class="dugme bos" href="${KLINIK.telLink}">Arayın</a></div>
-          <p class="kucuk">Bu pencere bilgilerinizi kaydetmez; mesajınız kliniğimize siz gönderince ulaşır. <a href="/kvkk/">Kişisel verileriniz</a></p>
+          <p class="son-adim">${t("Son adım: WhatsApp açılınca <b>gönder</b> tuşuna basın.", "Last step: when WhatsApp opens, press <b>send</b>.")}</p>
+          <div class="eylem"><button class="dugme" type="submit">${t("WhatsApp'ta aç", "Open in WhatsApp")}</button><a class="dugme bos" href="${KLINIK.telLink}">${t("Arayın", "Call us")}</a></div>
+          <p class="kucuk">${t('Bu pencere bilgilerinizi kaydetmez; mesajınız kliniğimize siz gönderince ulaşır. <a href="/kvkk/">Kişisel verileriniz</a>', 'This window does not store your details; your message reaches us only when you send it. <a href="/en/privacy/">Your personal data</a>')}</p>
         </div>
         <div class="pencere-son" hidden>
-          <h3 tabindex="-1">Mesajınız WhatsApp'ta hazır.</h3>
-          <p>Orada <b>gönder</b> tuşuna bastığınızda randevu isteğiniz kliniğimize ulaşır. Saatinizi size yazarak kesinleştiririz.</p>
+          <h3 tabindex="-1">${t("Mesajınız WhatsApp'ta hazır.", "Your message is ready in WhatsApp.")}</h3>
+          <p>${t("Orada <b>gönder</b> tuşuna bastığınızda randevu isteğiniz kliniğimize ulaşır. Saatinizi size yazarak kesinleştiririz.", "Once you press <b>send</b> there, your request reaches the clinic. We will write back to confirm your time.")}</p>
           <p class="balon" data-mesaj></p>
-          <div class="eylem"><a class="dugme" data-yeniden target="_blank" rel="noopener">WhatsApp'ı yeniden aç</a><button type="button" class="dugme bos" data-kopya>Mesajı kopyala</button><button type="button" class="dugme bos" data-geri>Düzenle</button></div>
-          <p class="kucuk">WhatsApp açılmadıysa bizi arayın: <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p>
+          <div class="eylem"><a class="dugme" data-yeniden target="_blank" rel="noopener">${t("WhatsApp'ı yeniden aç", "Open WhatsApp again")}</a><button type="button" class="dugme bos" data-kopya>${t("Mesajı kopyala", "Copy message")}</button><button type="button" class="dugme bos" data-geri>${t("Düzenle", "Edit")}</button></div>
+          <p class="kucuk">${t("WhatsApp açılmadıysa bizi arayın:", "If WhatsApp did not open, please call us:")} <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p>
         </div>
       </form>`;
       document.body.append(pencere);
@@ -283,10 +288,10 @@
         for (let i = 0; gunler.length < 6 && i < 14; i++) {
           const g = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i), s = KLINIK.saatler[g.getDay()];
           if (!s || (g.getMonth() === 0 && g.getDate() === 1) || (i === 0 && simdi.getHours() >= s[1] - 2)) continue;
-          const t = `${g.getDate()} ${AY[g.getMonth()]}`, gun = GUNLER[g.getDay()];
-          gunler.push(sec("gun", `${t} ${gun}`, `${i === 0 ? "Bugün" : i === 1 ? "Yarın" : gun} <small>${t}</small>`, i === 0 ? ' data-bugun="1"' : ""));
+          const tarih = `${g.getDate()} ${AY[g.getMonth()]}`, gun = GUNLER[g.getDay()];
+          gunler.push(sec("gun", `${tarih} ${gun}`, `${i === 0 ? t("Bugün", "Today") : i === 1 ? t("Yarın", "Tomorrow") : gun} <small>${tarih}</small>`, i === 0 ? ' data-bugun="1"' : ""));
         }
-        $("[data-gunler]", f).innerHTML = gunler.join("") + sec("gun", "Başka bir gün, birlikte belirleyelim", "Başka bir gün");
+        $("[data-gunler]", f).innerHTML = gunler.join("") + sec("gun", t("Başka bir gün, birlikte belirleyelim", "Another day, let us arrange it together"), t("Başka bir gün", "Another day"));
       };
       const vakitYenile = () => {
         const bugun = f.querySelector("[name=gun]:checked")?.dataset.bugun, saat = new Date().getHours();
@@ -294,22 +299,22 @@
       };
       pencere.hazirla = konu => {
         gunYaz(); vakitYenile(); govde(false); uyari.textContent = "";
-        const k = konu && $$("[name=konu]", f).find(x => x.value === konu); if (k) k.checked = true; $(".acil-not", f).hidden = al("konu") !== "Acil muayene";
+        const k = konu && $$("[name=konu]", f).find(x => x.value === konu); if (k) k.checked = true; $(".acil-not", f).hidden = al("konu") !== ACIL;
       };
       const mesaj = () => {
         const not = f.elements.not.value.trim();
-        return ["Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.", "",
-          `Ad soyad: ${f.elements.ad.value.trim()}`, `Konu: ${al("konu")}`, `Gün: ${al("gun")}`, `Saat: ${al("vakit")}`,
-          al("gelis"), not && `Not: ${not}`].filter((x, i) => x || i === 1).join("\n");
+        return [t("Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.", "Hello, I would like to book an appointment at Kolektif Kavaklıdere."), "",
+          `${t("Ad soyad", "Name")}: ${f.elements.ad.value.trim()}`, `${t("Konu", "Reason")}: ${al("konu")}`, `${t("Gün", "Day")}: ${al("gun")}`, `${t("Saat", "Time")}: ${al("vakit")}`,
+          al("gelis"), not && `${t("Not", "Note")}: ${not}`].filter((x, i) => x || i === 1).join("\n");
       };
-      f.addEventListener("change", e => { if (e.target.name === "gun") vakitYenile(); $(".acil-not", f).hidden = al("konu") !== "Acil muayene"; uyari.textContent = ""; });
+      f.addEventListener("change", e => { if (e.target.name === "gun") vakitYenile(); $(".acil-not", f).hidden = al("konu") !== ACIL; uyari.textContent = ""; });
       f.addEventListener("submit", e => {
         e.preventDefault();
-        const eksik = [["konu", "Konuyu seçin."], ["gun", "Size uygun günü seçin."], ["vakit", "Size uygun saat aralığını seçin."]].find(([ad]) => !al(ad));
+        const eksik = [["konu", t("Konuyu seçin.", "Please choose a reason.")], ["gun", t("Size uygun günü seçin.", "Please choose a day.")], ["vakit", t("Size uygun saat aralığını seçin.", "Please choose a time of day.")]].find(([ad]) => !al(ad));
         const adBos = f.elements.ad.value.trim().length < 2;
         f.elements.ad.setAttribute("aria-invalid", !eksik && adBos);
         if (eksik || adBos) {
-          uyari.textContent = eksik ? eksik[1] : "Adınızı ve soyadınızı yazın.";
+          uyari.textContent = eksik ? eksik[1] : t("Adınızı ve soyadınızı yazın.", "Please enter your full name.");
           const hedef = eksik ? f.querySelector(`[name=${eksik[0]}]:not(:disabled)`) : f.elements.ad;
           hedef.focus({ preventScroll: true }); hedef.closest("fieldset, .alan").scrollIntoView({ block: "center", behavior: sakin ? "auto" : "smooth" });
           return;
@@ -322,8 +327,8 @@
       $("[data-geri]", f).addEventListener("click", () => govde(false));
       $("[data-kopya]", f).addEventListener("click", async e => {
         const b = e.currentTarget;
-        try { await navigator.clipboard.writeText($("[data-mesaj]", f).textContent); b.textContent = "Kopyalandı"; } catch (_) { b.textContent = "Kopyalanamadı"; }
-        setTimeout(() => b.textContent = "Mesajı kopyala", 2200);
+        try { await navigator.clipboard.writeText($("[data-mesaj]", f).textContent); b.textContent = t("Kopyalandı", "Copied"); } catch (_) { b.textContent = t("Kopyalanamadı", "Could not copy"); }
+        setTimeout(() => b.textContent = t("Mesajı kopyala", "Copy message"), 2200);
       });
       $(".kapat", f).addEventListener("click", () => pencere.close());
       pencere.addEventListener("click", e => { if (e.target === pencere) pencere.close(); });

@@ -18,7 +18,7 @@
     // WhatsApp: data-wa="hazır mesaj" (boşsa randevu mesajı); data-wa-paylas → konumu kişi seçerek gönder
     const waMesaj = "Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.";
     const konumMesaji = `${KLINIK.kisaAd} · ${KLINIK.adres} · Mısır Büyükelçiliği'nin tam karşısı.\nYol tarifi: ${KLINIK.yolTarifi}\nUlaşım ve otopark: ${KLINIK.site}/ulasim/`;
-    yaz("[data-wa]", a => { a.href = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(a.dataset.wa || waMesaj)}`; a.target = "_blank"; a.rel = "noopener"; });
+    yaz("[data-wa]", a => { a.href = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(a.dataset.wa || waMesaj)}`; if (!("randevuAc" in a.dataset)) { a.target = "_blank"; a.rel = "noopener"; } });
     yaz("[data-wa-paylas]", a => { a.href = "https://wa.me/?text=" + encodeURIComponent(konumMesaji); a.target = "_blank"; a.rel = "noopener"; });
     yaz("[data-ig]", a => { a.href = "https://instagram.com/" + KLINIK.instagram; a.textContent = "@" + KLINIK.instagram; });
     yaz("[data-harita]", a => a.href = KLINIK.harita);
@@ -163,8 +163,7 @@
       if (asagi && y > 400) bar.classList.add("sakla");
       else if (yukari || y < 400) bar.classList.remove("sakla");
     }
-    const rf = $("[data-randevu]")?.getBoundingClientRect(), formda = rf && rf.top < innerHeight * .75 && rf.bottom > innerHeight * .4;
-    if (cubuk) cubuk.classList.toggle("gor", !formda && y > innerHeight * .7 && (innerHeight + y) < document.body.scrollHeight - 320);
+    if (cubuk) cubuk.classList.toggle("gor", y > innerHeight * .7 && (innerHeight + y) < document.body.scrollHeight - 320);
     if (ilerleme) {
       const r = $(".metin").getBoundingClientRect();
       ilerleme.style.transform = `scaleX(${sinir(-r.top / (r.height - innerHeight * .6))})`;
@@ -236,28 +235,127 @@
     });
   }
 
-  /* 9 — randevu hazırlayıcı: seçimlerden WhatsApp mesajı kurar; hiçbir şey saklanmaz ve gönderilmez */
-  const form = $("[data-randevu]");
-  if (form && typeof KLINIK !== "undefined") {
+  /* 9 — randevu penceresi: bütün "Randevu al" düğmeleri ve /#randevu adresi bunu açar.
+     Doldurulan bilgiler kliniğin WhatsApp hattına (KLINIK.whatsapp) hazır mesaj olur; ziyaretçi WhatsApp'ta "gönder"e basınca düşer.
+     Hiçbir şey saklanmaz, adres çubuğuna yazılmaz, sunucuya gönderilmez. JS yoksa düğmeler düz WhatsApp bağlantısı olarak çalışır. */
+  const acanlar = $$("[data-randevu-ac]");
+  if (typeof KLINIK !== "undefined" && "HTMLDialogElement" in window) {
     const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    const simdi = new Date(), gunler = [];
-    for (let i = 0; gunler.length < 6 && i < 14; i++) {
-      const g = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i), s = KLINIK.saatler[g.getDay()];
-      if (!s || (g.getMonth() === 0 && g.getDate() === 1) || (i === 0 && simdi.getHours() >= s[1] - 2)) continue;
-      const tarih = `${g.getDate()} ${AY[g.getMonth()]}`, ad = i === 0 ? "Bugün" : i === 1 ? "Yarın" : GUNLER[g.getDay()];
-      gunler.push(`<label><input type="radio" name="gun" value="${tarih} ${GUNLER[g.getDay()]}" data-bugun="${i === 0 ? 1 : ""}"${gunler.length ? "" : " checked"}><span>${ad} <small>${tarih}</small></span></label>`);
-    }
-    $("[data-gunler] .secim", form).innerHTML = gunler.join("");
-    const bitis = [12, 14, 18, 22], vakitler = $$("[name=vakit]", form);
-    const yenile = () => {
-      const bugun = $("[name=gun]:checked", form)?.dataset.bugun;
-      vakitler.forEach((v, i) => { v.disabled = !!bugun && simdi.getHours() >= bitis[i] - 1; });
-      if ($("[name=vakit]:checked", form)?.disabled) vakitler.find(v => !v.disabled).checked = true;
-      const al = ad => $(`[name=${ad}]:checked`, form).value;
-      const m = `Merhaba, ${al("konu")} için randevu almak istiyorum. Benim için uygun zaman: ${al("gun")}, ${al("vakit")}.`;
-      $("[data-mesaj]", form).textContent = m;
-      $("[data-gonder]", form).href = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(m)}`;
+    const KONU = ["Kontrol ve diş temizliği", "Acil muayene", "Dolgu ya da kanal tedavisi", "İmplant, eksik diş", "Şeffaf plak ya da diş teli", "Gülüş tasarımı", "Çocuğum için", "Emin değilim, muayene"];
+    const VAKIT = [["Sabah", "09.00 – 12.00", 12], ["Öğle", "12.00 – 14.00", 14], ["Öğleden sonra", "14.00 – 18.00", 18], ["Akşam", "18.00 – 22.00", 22]];
+    const sec = (ad, deger, yazi, ek = "") => `<label><input type="radio" name="${ad}" value="${deger}"${ek}><span>${yazi}</span></label>`;
+    let pencere;
+
+    const kur = () => {
+      pencere = document.createElement("dialog");
+      pencere.className = "pencere"; pencere.setAttribute("aria-labelledby", "rv-baslik");
+      pencere.innerHTML = `<form class="randevu-form" novalidate>
+        <header><h2 id="rv-baslik">Randevu al</h2><button type="button" class="kapat" aria-label="Pencereyi kapat">×</button></header>
+        <div class="pencere-ic">
+          <fieldset><legend>Hangi konuda görüşelim?</legend><div class="secim">${KONU.map(k => sec("konu", k, k)).join("")}</div><p class="acil-not" hidden>Bugün gelmek isterseniz aramanız daha hızlı olur: <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p></fieldset>
+          <fieldset><legend>Hangi gün uygun?</legend><div class="secim" data-gunler></div></fieldset>
+          <fieldset><legend>Hangi saatler?</legend><div class="secim">${VAKIT.map(([a, b]) => sec("vakit", `${a} (${b})`, `${a} <small>${b.replace(/\.00/g, "")}</small>`)).join("")}${sec("vakit", "Fark etmez", "Fark etmez")}</div></fieldset>
+          <div class="alan"><label for="rv-ad">Adınız soyadınız</label><input id="rv-ad" name="ad" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="rv-uyari"></div>
+          <fieldset><legend>Kolektif'e daha önce geldiniz mi?</legend><div class="secim">${sec("gelis", "İlk gelişim", "İlk gelişim")}${sec("gelis", "Daha önce geldim", "Daha önce geldim")}</div></fieldset>
+          <div class="alan"><label for="rv-not">Eklemek istedikleriniz</label><textarea id="rv-not" name="not" rows="2" maxlength="300" aria-describedby="rv-not-ip"></textarea><small id="rv-not-ip">İsteğe bağlı. Sağlık bilgisi yazmanız gerekmez, onu klinikte konuşuruz.</small></div>
+        </div>
+        <div class="pencere-alt">
+          <p id="rv-uyari" class="rv-uyari" role="alert"></p>
+          <p class="son-adim">Son adım: WhatsApp açılınca <b>gönder</b> tuşuna basın.</p>
+          <div class="eylem"><button class="dugme" type="submit">WhatsApp'ta aç</button><a class="dugme bos" href="${KLINIK.telLink}">Arayın</a></div>
+          <p class="kucuk">Bu pencere bilgilerinizi kaydetmez; mesajınız kliniğimize siz gönderince ulaşır. <a href="/kvkk/">Kişisel verileriniz</a></p>
+        </div>
+        <div class="pencere-son" hidden>
+          <h3 tabindex="-1">Mesajınız WhatsApp'ta hazır.</h3>
+          <p>Orada <b>gönder</b> tuşuna bastığınızda randevu isteğiniz kliniğimize ulaşır. Saatinizi size yazarak kesinleştiririz.</p>
+          <p class="balon" data-mesaj></p>
+          <div class="eylem"><a class="dugme" data-yeniden target="_blank" rel="noopener">WhatsApp'ı yeniden aç</a><button type="button" class="dugme bos" data-kopya>Mesajı kopyala</button><button type="button" class="dugme bos" data-geri>Düzenle</button></div>
+          <p class="kucuk">WhatsApp açılmadıysa bizi arayın: <a href="${KLINIK.telLink}">${KLINIK.tel}</a></p>
+        </div>
+      </form>`;
+      document.body.append(pencere);
+      const f = $("form", pencere), uyari = $(".rv-uyari", pencere), son = $(".pencere-son", pencere);
+      const al = ad => f.querySelector(`[name=${ad}]:checked`)?.value || "";
+      const govde = goster => { [".pencere-ic", ".pencere-alt"].forEach(s => $(s, f).hidden = goster); son.hidden = !goster; };
+
+      const gunYaz = () => {                       // açık günler; pazar ve 1 Ocak atlanır
+        const simdi = new Date(), gunler = [];
+        for (let i = 0; gunler.length < 6 && i < 14; i++) {
+          const g = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i), s = KLINIK.saatler[g.getDay()];
+          if (!s || (g.getMonth() === 0 && g.getDate() === 1) || (i === 0 && simdi.getHours() >= s[1] - 2)) continue;
+          const t = `${g.getDate()} ${AY[g.getMonth()]}`, gun = GUNLER[g.getDay()];
+          gunler.push(sec("gun", `${t} ${gun}`, `${i === 0 ? "Bugün" : i === 1 ? "Yarın" : gun} <small>${t}</small>`, i === 0 ? ' data-bugun="1"' : ""));
+        }
+        $("[data-gunler]", f).innerHTML = gunler.join("") + sec("gun", "Başka bir gün, birlikte belirleyelim", "Başka bir gün");
+      };
+      const vakitYenile = () => {
+        const bugun = f.querySelector("[name=gun]:checked")?.dataset.bugun, saat = new Date().getHours();
+        $$("[name=vakit]", f).forEach((v, i) => { v.disabled = !!bugun && !!VAKIT[i] && saat >= VAKIT[i][2] - 1; if (v.disabled) v.checked = false; });
+      };
+      pencere.hazirla = konu => {
+        gunYaz(); vakitYenile(); govde(false); uyari.textContent = "";
+        const k = konu && $$("[name=konu]", f).find(x => x.value === konu); if (k) k.checked = true; $(".acil-not", f).hidden = al("konu") !== "Acil muayene";
+      };
+      const mesaj = () => {
+        const not = f.elements.not.value.trim();
+        return ["Merhaba, Kolektif Kavaklıdere'den randevu almak istiyorum.", "",
+          `Ad soyad: ${f.elements.ad.value.trim()}`, `Konu: ${al("konu")}`, `Gün: ${al("gun")}`, `Saat: ${al("vakit")}`,
+          al("gelis"), not && `Not: ${not}`].filter((x, i) => x || i === 1).join("\n");
+      };
+      f.addEventListener("change", e => { if (e.target.name === "gun") vakitYenile(); $(".acil-not", f).hidden = al("konu") !== "Acil muayene"; uyari.textContent = ""; });
+      f.addEventListener("submit", e => {
+        e.preventDefault();
+        const eksik = [["konu", "Konuyu seçin."], ["gun", "Size uygun günü seçin."], ["vakit", "Size uygun saat aralığını seçin."]].find(([ad]) => !al(ad));
+        const adBos = f.elements.ad.value.trim().length < 2;
+        f.elements.ad.setAttribute("aria-invalid", !eksik && adBos);
+        if (eksik || adBos) {
+          uyari.textContent = eksik ? eksik[1] : "Adınızı ve soyadınızı yazın.";
+          const hedef = eksik ? f.querySelector(`[name=${eksik[0]}]:not(:disabled)`) : f.elements.ad;
+          hedef.focus({ preventScroll: true }); hedef.closest("fieldset, .alan").scrollIntoView({ block: "center", behavior: sakin ? "auto" : "smooth" });
+          return;
+        }
+        const m = mesaj(), url = `https://wa.me/${KLINIK.whatsapp}?text=${encodeURIComponent(m)}`;
+        $("[data-mesaj]", f).textContent = m; $("[data-yeniden]", f).href = url;
+        const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url;   // uygulama içi tarayıcılar yeni sekmeyi engellerse aynı sekmede aç
+        govde(true); $("h3", son).focus();
+      });
+      $("[data-geri]", f).addEventListener("click", () => govde(false));
+      $("[data-kopya]", f).addEventListener("click", async e => {
+        const b = e.currentTarget;
+        try { await navigator.clipboard.writeText($("[data-mesaj]", f).textContent); b.textContent = "Kopyalandı"; } catch (_) { b.textContent = "Kopyalanamadı"; }
+        setTimeout(() => b.textContent = "Mesajı kopyala", 2200);
+      });
+      $(".kapat", f).addEventListener("click", () => pencere.close());
+      pencere.addEventListener("click", e => { if (e.target === pencere) pencere.close(); });
+      pencere.addEventListener("close", () => { document.documentElement.classList.remove("pencere-acik"); if (location.hash === "#randevu") history.replaceState(null, "", location.pathname); });
     };
-    form.addEventListener("change", yenile); yenile();
+    const ac = konu => {
+      if (!pencere) kur();
+      if (pencere.open) return;
+      pencere.hazirla(konu); pencere.showModal(); document.documentElement.classList.add("pencere-acik");
+      $(".pencere-ic", pencere).scrollTop = 0;
+    };
+    acanlar.forEach(a => { a.setAttribute("aria-haspopup", "dialog"); a.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); menu?.classList.remove("acik"); btn?.setAttribute("aria-expanded", false); ac(a.dataset.randevuAc);
+    }); });
+    const adresten = () => { if (location.hash === "#randevu") ac(); };
+    addEventListener("hashchange", adresten); adresten();
+  }
+
+  /* 10 — blog: yazılarda arama ve konu seçimi (sayfadaki kartlar süzülür; ağ isteği yok) */
+  const ara = $("form[data-ara]");
+  if (ara) {
+    const duz = s => s.toLocaleLowerCase("tr").replace(/[çğıöşüâî]/g, c => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i" }[c]));
+    const kartlar = $$(".yazi-kart").map(el => ({ el, m: duz(el.textContent + " " + (el.dataset.ara || "")), kat: el.dataset.kat }));
+    const kutu = $("input", ara), sonuc = $(".ara-sonuc", ara), katlar = $$("button[data-kat]", ara);
+    let kat = "";
+    const suz = () => {
+      const k = duz(kutu.value).split(/\s+/).filter(Boolean); let n = 0;
+      kartlar.forEach(c => { const g = (!kat || c.kat === kat) && k.every(x => c.m.includes(x)); c.el.hidden = !g; if (g) { n++; c.el.classList.add("gor"); } });
+      sonuc.textContent = !k.length && !kat ? "" : n ? `${n} yazı` : "Bu konuda henüz yazımız yok. Sorunuzu bize WhatsApp'tan yazabilirsiniz.";
+    };
+    kutu.addEventListener("input", suz);
+    katlar.forEach(b => b.addEventListener("click", () => { kat = b.dataset.kat; katlar.forEach(x => x.setAttribute("aria-pressed", x === b)); suz(); }));
   }
 })();

@@ -785,7 +785,6 @@ footer a:hover { color: var(--krem); }
 .harita::before { background: rgba(20, 18, 17, .66); }
 .satir[data-harf] + .satir[data-harf] { margin-top: -.26em; }
 .hekim-giris h1 + .ic-ses-buyuk, .klinik-giris h1 + .ic-ses-buyuk, .ulasim-giris h1 + .ic-ses-buyuk { margin-top: 18px; }
-.durak-foto img[src*="cephe-gunduz"] { object-position: 80% center; }
 .durak-foto img[src*="kahve-tarama"] { object-position: 66% center; }
 
 /* ——— v11 (26.12.2026): sabah görüntüleri, randevu hazırlayıcı, Kavaklıdere rehberi ——— */
@@ -879,3 +878,9 @@ button.dugme { font-family: inherit; }
 .kitap-sayfa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; } .kitap-sayfa h1 { font-size: clamp(42px, 5.6vw, 80px); } .kitap-sayfa p { font-size: 19px; max-width: 54ch; }
 @media (max-width: 860px) { .kitap-sayfa { grid-template-columns: 1fr; } }
 .son-adim { font-size: 16px; margin-bottom: 12px; } .acil-not { margin-top: 12px; font-size: 16px; }
+
+.sahne-dizi.tek { grid-template-columns: 1fr; }
+.sahne-dizi.tek .sahne-ana { grid-row: auto; min-height: 0; aspect-ratio: 16 / 9; }
+@media (max-width: 700px) { .sahne-dizi.tek .sahne-ana { aspect-ratio: 4 / 3; } }
+.ithaf { font-family: "Serif", Georgia, serif; font-style: italic; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; padding-left: 16px; border-left: 2px solid var(--turuncu); }
+.kucuk-not { font-size: 14px; opacity: .72; margin-top: 12px; }

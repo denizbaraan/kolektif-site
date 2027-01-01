@@ -52,7 +52,7 @@ const KLINIK = {
   gunMetni: "Pazartesi – Cumartesi",
   editor: "Dt. Deniz Baran Bek",
   slogan: "Sağlıkla • Güvenle • Birlikte",
-  guncelleme: "29.12.2026",
+  guncelleme: "01.01.2027",
 };
 
 /** /en/ sayfaları: aynı bilgi, İngilizce yazım (seo/ingilizce.py ALAN ile aynı). */

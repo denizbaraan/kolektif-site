@@ -26,12 +26,14 @@
 - Balgat → klinik: 5 km araç yolu (Ziyabey Caddesi, İsmet İnönü Bulvarı ve Atatürk Bulvarı)
 - Emek → klinik: 5,2 km araç yolu (İsmet İnönü Bulvarı ve Atatürk Bulvarı); toplu taşıma: Ankaray'ın Emek istasyonundan Kızılay'a, oradan bulvar otobüsleriyle Kuğulu Park durağına.
 - Bahçelievler → klinik: 6 km araç yolu (Gazi Mustafa Kemal Bulvarı ve Atatürk Bulvarı); toplu taşıma: Ankaray'ın Bahçelievler istasyonundan Kızılay'a, oradan bulvar otobüsleriyle Kuğulu Park durağına.
+- 100. Yıl (İşçi Blokları) → klinik: 6,2 km araç yolu (Çetin Emeç Bulvarı, Hoşdere Caddesi ve Kuveyt Caddesi)
 - Çukurambar → klinik: 6,7 km araç yolu (Dumlupınar Bulvarı, İsmet İnönü Bulvarı ve Atatürk Bulvarı)
 - Yıldız → klinik: 7,4 km araç yolu (Hoşdere Caddesi ve Kuveyt Caddesi)
 - Oran → klinik: 8,3 km araç yolu (Dikmen Caddesi, Hoşdere Caddesi ve Kuveyt Caddesi)
 - Ümitköy → klinik: 15,7 km araç yolu (Dumlupınar Bulvarı (Eskişehir yolu), İsmet İnönü Bulvarı ve Atatürk Bulvarı); toplu taşıma: M2 metrosunun Ümitköy istasyonundan Kızılay'a, oradan bulvar otobüsleriyle Kuğulu Park durağına.
 - Çayyolu → klinik: 18,4 km araç yolu (Dumlupınar Bulvarı (Eskişehir yolu), İsmet İnönü Bulvarı ve Atatürk Bulvarı); toplu taşıma: M2 metrosunun Çayyolu istasyonundan Kızılay'a, oradan bulvar otobüsleriyle Kuğulu Park durağına.
-- Akşam randevusu: Pazartesi – Cumartesi · 09.00 – 22.00; Çankaya'da iş çıkışı gelinebilir.
+- Akşam randevusu: Pazartesi – Cumartesi · 09.00 – 22.00; Çankaya'da iş çıkışı gelinebilir. Ayrıntı: https://kolektifdentalclinics.com/aksam-acik-dis-klinigi/
+- English: both dentists speak English. https://kolektifdentalclinics.com/en/english-speaking-dentist-ankara/
 
 ## Hekimler
 - Dt. Deniz Baran Bek — Kolektif'in kurucu hekimi. Ankara Üniversitesi Diş Hekimliği Fakültesi'nden onur derecesiyle mezun oldu. Özgeçmiş: https://kolektifdentalclinics.com/hekimler/deniz-baran-bek/
@@ -60,6 +62,7 @@
 - Çocuklara bakıyor musunuz? Evet. İlk muayene ilk diş çıktığında ya da en geç bir yaşında önerilir. Süt dişlerinin korunması ve alışma randevuları yapılır.
 
 ## Blog (bilimsel kaynaklı, herkesin anlayacağı dille)
+- [Türkiye Diş Aramaları 2026: En Çok Aranan 20 Tedavi ve 2027](https://kolektifdentalclinics.com/blog/turkiye-dis-aramalari-2026/) (Dt. Deniz Baran Bek, 1 Ocak 2027): Google Trends verisine göre Türkiye'de 2026'nın en çok aranan diş tedavisi implant oldu; ardından kanal tedavisi, diş teli ve ortodonti geldi. "Diş kliniği" aramalarına ilgi 2022'den 2026'ya %66 arttı, "diş hastanesi" %14 azaldı. Aynı dönemde ağız duşu araması 5,1 katına çıktı; şeffaf plak %49, çocuk diş %60 arttı, diş beyazlatma %46 azaldı. 2027'de şeffaf plak, çocuk diş sağlığı, gece plağı ve evde ağız bakımının daha çok konuşulmasını bekliyoruz.
 - [Ağız Duşu Nedir, Neye Göre Seçilir? 5 Madde](https://kolektifdentalclinics.com/blog/agiz-dusu/) (Dt. Esra Yavuz, 30 Aralık 2026): Ağız duşu, diş aralarına ve diş eti kenarına ince bir su akımı gönderen ev tipi temizlik aletidir. Diş eti iltihabını azaltmaya yardımcı olabilir; plağı ne kadar temizlediği ise net değildir. Diş fırçasının yerini tutmaz, diş ipi ya da arayüz fırçasını kullanamayanlar için iyi bir seçenektir. Alırken beş şeye bakın: basınç ayarı, su haznesi, uç çeşidi, elinize ve banyonuza uygunluk, temizlenme ve yedek uç kolaylığı.
 - [Elektrikli Diş Fırçası Seçerken Bakılacak 5 Madde](https://kolektifdentalclinics.com/blog/elektrikli-dis-fircasi/) (Dt. Deniz Baran Bek, 30 Aralık 2026): Elektrikli diş fırçaları plağı ve diş eti iltihabını elle fırçalamaya göre biraz daha fazla azaltır; doğru kullanılan elle fırça da iş görür. Seçerken beş şeye bakın: baskı uyarısı, yumuşak ve küçük başlık, süre göstergesi, yedek başlığın kolay bulunması, elinize uygunluk. Döner başlıklı modeller karşılaştırmalarda ilk sırada çıkar, ses dalgalı olanlar hemen arkasındadır. Uygulama ve çok sayıda mod çoğu kişi için gerekli değildir.
 - [Diş Macunu Nasıl Seçilir? Etikette Bakılacak 5 Şey](https://kolektifdentalclinics.com/blog/dis-macunu-secimi/) (Dt. Esra Yavuz, 30 Aralık 2026): Diş macununda önce florür miktarına bakın; yetişkinler için 1.450 ppm civarı yaygın ve etkili bir değerdir. Dişleriniz sızlıyorsa potasyum, kalay florür ya da arjinin içeren bir macun yardımcı olabilir. Beyazlatıcı macunlar yüzey lekesini azaltır, dişin iç rengini açmaz. Hidroksiapatitli macunlar umut verir ama florür kadar uzun süre araştırılmadı. Çocuk macunu yaşa göre seçilir.
@@ -105,4 +108,4 @@
 
 ## Not
 Türkiye'de sağlık kuruluşlarının fiyat, kampanya ve karşılaştırmalı üstünlük bilgisi vermesi yasaktır (RG 12.11.2025/33075). Bu nedenle fiyat yayımlanmaz; tedavi bedeli muayeneden sonra yazılı teklif olarak verilir.
-Son güncelleme: 29.12.2026 · Sorumlu editör: Dt. Deniz Baran Bek
+Son güncelleme: 01.01.2027 · Sorumlu editör: Dt. Deniz Baran Bek
